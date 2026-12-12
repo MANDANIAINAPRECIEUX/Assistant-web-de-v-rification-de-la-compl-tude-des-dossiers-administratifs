@@ -80,17 +80,6 @@ L'application est alors disponible sur http://127.0.0.1:8000.
 
 Pour le développement, `npm run dev` recompile automatiquement les ressources à chaque modification.
 
-## Compte administrateur
-
-Le compte administrateur est créé par `php artisan migrate --seed` :
-
-| Rôle | E-mail | Mot de passe |
-|---|---|---|
-| Administrateur | admin@dossierclair.com | admin123 |
-
-Il donne accès à l'espace d'administration (démarches, pièces, questions, testeur de l'assistant).
-
-Les usagers n'ont pas de compte prédéfini : chacun crée son propre compte depuis la page de connexion.
 
 ## Tests
 
