@@ -1,0 +1,540 @@
+// ==========================================================================
+// DOSSIERCLAIR V2 — DESIGN SYSTEM SCSS
+// Styles principaux de l'application DossierClair
+// Polices : Fraunces (titres éditoriaux), Geist (texte), Google Sans (OAuth)
+// Couleurs : Papier chaud (#FFFDF3), Encre (#17130E), Bleu marine (#0A183B -> #1C3C6B)
+// ==========================================================================
+
+// Import des polices Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Geist:wght@300..700&family=Google+Sans:wght@500&display=swap');
+
+// ──────────────────────────────────────────
+// 1. VARIABLES BOOTSTRAP OVERRIDES
+// ──────────────────────────────────────────
+$font-family-sans-serif: 'Geist', system-ui, -apple-system, sans-serif;
+$font-family-serif: 'Fraunces', Georgia, serif;
+
+$primary:       #191610; // Encre sombre
+$secondary:     #5E5A53; // Muted foreground
+$success:       #21914E; // Conforme
+$warning:       #D6810C; // À vérifier
+$danger:        #DB423C; // Manquante
+$light:         #F8F3E6; // Muted paper
+$dark:          #0A183B; // Navy deep
+
+$body-bg:       #FFFDF3; // Papier chaud
+$body-color:    #17130E; // Encre
+
+$border-color:  #E5E1D7;
+$border-radius: 0.75rem;
+
+// Import Bootstrap de base
+@import "bootstrap/scss/bootstrap";
+
+// Import Bootstrap Icons
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+// ──────────────────────────────────────────
+// 2. VARIABLES CSS DU DESIGN (:root)
+// ──────────────────────────────────────────
+:root {
+    --background: #FFFDF3;
+    --foreground: #17130E;
+    --card: #FFFEFB;
+    --card-foreground: #17130E;
+    --muted: #F8F3E6;
+    --muted-foreground: #5E5A53;
+    --border: #E5E1D7;
+    --input: #E5E1D7;
+    --ring: #8C8983;
+
+    --primary: #191610;
+    --primary-foreground: #FFFDF3;
+
+    --note: #F7F0DB;
+    --bubble: #D2EBFF;
+    --bubble-foreground: #0A183B;
+    --navy: #1C3C6B;
+    --navy-deep: #0A183B;
+    --on-dark: #FFFDF3;
+    --on-dark-muted: #B6C6D7;
+    --highlight: #FFE97E;
+    --highlight-ring: #F3BA25;
+    --sky: #168DD9;
+    --wordmark: #DBD5C4;
+
+    --success: #21914E;
+    --success-soft: #D7F9DE;
+    --warning: #D6810C;
+    --warning-soft: #FFEFCD;
+    --danger: #DB423C;
+    --danger-soft: #FFEBE7;
+
+    --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+    --font-display: 'Fraunces', Georgia, serif;
+
+    --radius-panel: 2.5rem;  // 40px
+    --radius-card: 1.5rem;   // 24px
+    --radius-pill: 9999px;
+
+    --shadow-panel: 0 40px 80px -40px rgba(10, 24, 59, 0.45);
+    --shadow-card: 0 1px 2px rgba(23, 19, 14, 0.06), 0 12px 32px -12px rgba(23, 19, 14, 0.2);
+    --shadow-float: 0 24px 48px -16px rgba(10, 24, 59, 0.45);
+    --shadow-button: 0 8px 20px -8px rgba(23, 19, 14, 0.5);
+
+    --gradient-navy: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
+    --gradient-golden: linear-gradient(180deg, #F9E7B3 0%, #E9B854 100%);
+    --gradient-phone: linear-gradient(180deg, #F5F1E6 0%, #E2D1A8 100%);
+}
+
+// ──────────────────────────────────────────
+// 3. NORMALISATION TYPOGRAPHIQUE STRICTE
+// ──────────────────────────────────────────
+
+// Masquer les boutons natifs de mot de passe (Edge, IE, Chrome, Safari) pour éviter les doublons avec le bouton custom
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button {
+    visibility: hidden !important;
+    display: none !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    right: 0 !important;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--foreground);
+    background-color: var(--background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--foreground);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0;
+}
+
+h1, h2, h3 {
+    text-wrap: balance;
+}
+
+// Police éditoriale Fraunces
+.font-display {
+    font-family: var(--font-display);
+    font-weight: 360;
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    letter-spacing: -0.03em;
+}
+
+.text-muted-custom {
+    color: var(--muted-foreground) !important;
+}
+
+.label-caps {
+    font-size: 0.75rem; // 12px
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted-foreground);
+}
+
+// ──────────────────────────────────────────
+// 4. BOUTONS DU DESIGN SYSTEM
+// ──────────────────────────────────────────
+.btn-pill {
+    height: 48px;
+    padding: 0 24px;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.btn-pill-sm {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.btn-ink {
+    background-color: var(--primary);
+    color: var(--primary-foreground) !important;
+    box-shadow: var(--shadow-button);
+
+    &:hover {
+        background-color: #27231A;
+        color: var(--primary-foreground) !important;
+    }
+}
+
+.btn-light-custom {
+    background-color: var(--on-dark);
+    color: var(--foreground) !important;
+    box-shadow: var(--shadow-button);
+
+    &:hover {
+        background-color: rgba(255, 253, 243, 0.9);
+        color: var(--foreground) !important;
+    }
+}
+
+.btn-soft-custom {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+        background-color: var(--muted);
+        color: var(--foreground);
+    }
+}
+
+.btn-ghost-custom {
+    background-color: transparent;
+    color: var(--foreground);
+    border: none;
+    border-radius: var(--radius-pill);
+    transition: background-color 0.15s ease;
+
+    &:hover {
+        background-color: var(--muted);
+        color: var(--foreground);
+    }
+}
+
+// Bouton Google officiel
+.google-signin-btn {
+    height: 44px;
+    border-radius: 12px;
+    background-color: #ffffff;
+    border: 1px solid #747775;
+    color: #1f1f1f;
+    font-family: "Google Sans", var(--font-sans);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    padding: 0 12px;
+    gap: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-decoration: none;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: #f8f9fa;
+        color: #1f1f1f;
+    }
+
+    &:active {
+        background-color: #f1f3f4;
+        transform: scale(0.98);
+    }
+}
+
+// ──────────────────────────────────────────
+// 5. FORMULAIRES & INPUTS
+// ──────────────────────────────────────────
+.form-label-dc {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--foreground);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-control-dc {
+    height: 44px;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    font-size: 14px;
+    color: var(--foreground);
+    padding: 0 12px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &::placeholder {
+        color: var(--muted-foreground);
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--foreground);
+        box-shadow: 0 0 0 1px var(--foreground);
+    }
+}
+
+// ──────────────────────────────────────────
+// 6. CARTES, PANNEAUX & CHIPS
+// ──────────────────────────────────────────
+.card-dc {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card); // 24px
+    box-shadow: var(--shadow-card);
+    padding: 24px;
+}
+
+.panel-dc {
+    border-radius: var(--radius-panel); // 40px
+    box-shadow: var(--shadow-panel);
+    overflow: hidden;
+    position: relative;
+}
+
+// Badges de statut des pièces
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.status-manquante {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+    border-color: rgba(219, 66, 60, 0.25);
+}
+
+.status-a-verifier {
+    background-color: var(--warning-soft);
+    color: var(--warning);
+    border-color: rgba(214, 129, 12, 0.3);
+}
+
+.status-conforme {
+    background-color: var(--success-soft);
+    color: var(--success);
+    border-color: rgba(33, 145, 78, 0.3);
+}
+
+// ──────────────────────────────────────────
+// 7. ANIMATIONS
+// ──────────────────────────────────────────
+
+// Sticky header flou progressif
+.site-header {
+    --header-fade: var(--background);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1040;
+    transition: color 0.4s ease;
+
+    &[data-dark="true"] {
+        --header-fade: rgba(10, 24, 59, 0.88);
+        color: var(--on-dark);
+        --logo-check: var(--navy-deep);
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 -28px 0;
+        background: linear-gradient(to bottom, var(--header-fade) 30%, transparent);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        mask-image: linear-gradient(to bottom, black 45%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent);
+        pointer-events: none;
+        transition: background 0.4s ease;
+        z-index: -1;
+    }
+}
+
+// Scroll reveal
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+    transition:
+        opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+        filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    &.is-visible {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+// Step-in transition
+.step-in {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    &[data-on="true"] {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// Fan action cards (Cartes en éventail)
+.fan-card {
+    opacity: 0;
+    transform: translateY(60px) rotate(0deg) scale(0.96);
+    transition:
+        opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.3s ease;
+
+    &[data-on="true"] {
+        opacity: 1;
+        transform: translateY(var(--fan-y, 0px)) rotate(var(--fan-rot, 0deg));
+
+        &:hover {
+            transform: translateY(calc(var(--fan-y, 0px) - 10px)) rotate(0deg);
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .fan-card {
+        --fan-rot: 0deg !important;
+        --fan-y: 0px !important;
+    }
+}
+
+// Shimmer text
+.shimmer-text {
+    background: linear-gradient(
+        90deg,
+        var(--muted-foreground) 0%,
+        var(--muted-foreground) 40%,
+        var(--foreground) 50%,
+        var(--muted-foreground) 60%,
+        var(--muted-foreground) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+
+// Scanning line
+@keyframes scan {
+    0%, 100% { top: 8%; }
+    50% { top: 88%; }
+}
+.scan-line {
+    animation: scan 3.2s ease-in-out infinite;
+}
+
+// Glow pulse
+@keyframes glow-pulse {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.06);
+    }
+}
+.glow-pulse {
+    animation: glow-pulse 5s ease-in-out infinite;
+}
+
+// Float dot
+@keyframes float-dot {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-8px);
+        opacity: 0.8;
+    }
+}
+.float-dot {
+    animation: float-dot 4s ease-in-out infinite;
+}
+
+// Landscape mask footer
+.landscape-mask {
+    mask-image: linear-gradient(to bottom, transparent 0%, black 35%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 35%);
+}
+
+// Media print
+@media print {
+    @page {
+        margin: 14mm;
+    }
+    :root {
+        --background: #FFFFFF;
+        --card: #FFFFFF;
+    }
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .site-header {
+        display: none !important;
+    }
+}
